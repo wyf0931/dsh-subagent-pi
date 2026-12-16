@@ -42,7 +42,7 @@ export function apply(ctx: Context, config: Config): void {
   const providerName = config.providerName ?? DEFAULT_PROVIDER_NAME
   const toolName = config.toolName ?? DEFAULT_TOOL_NAME
   const provider = ctx.subagents.getProvider(providerName)
-  if (provider !== undefined && (provider.prepareContinuable !== undefined || provider.inheritsParentContext)) {
+  if (provider !== undefined && (provider.continuable === true || provider.inheritsParentContext)) {
     throw new Error(`${toolName} requires a one-shot provider with independent conversation context`)
   }
   ctx.tools.register(defineTool({

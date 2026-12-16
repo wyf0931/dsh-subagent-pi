@@ -34,7 +34,8 @@ dsh plugin --profile <profile> add /absolute/path/to/dsh-subagent-pi
 Or install the directory through the Plugins page. Restart DSH if the profile
 does not hot-load bundles. `delegate_pi` then appears for the model.
 
-Requires DSH **0.2.2-rc.5** or a later 0.2.x release.
+Requires DSH **0.3.0-rc.3** or a later 0.3.x release, and the Node.js runtime
+that release ships (**^24.22.3 || >=26.13.1**).
 
 Requirements: the Pi CLI **1.5.x** (verified against 1.5.2) on `PATH`, or
 configured through `piPath`; Pi's own authentication and models must already

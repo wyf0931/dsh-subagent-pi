@@ -491,11 +491,16 @@ window.__ModuleLoader__.load({
         React.useCallback(listener => controller === undefined ? noopSubscribe() : controller.subscribe(listener), [controller]),
         React.useCallback(() => controller === undefined ? undefined : controller.getSnapshot(), [controller]),
       )
+      // The Plugins page hands a `plugins.row.config` entry the row's own form,
+      // so the configForms lookup above only serves a page rendered without it.
+      const owned = props.form
       const form = React.useMemo(
-        () => controller === undefined || state === undefined
-          ? undefined
-          : { state, mutate: (operations, revision) => controller.mutate(operations, revision) },
-        [controller, state],
+        () => owned !== undefined
+          ? owned
+          : controller === undefined || state === undefined
+            ? undefined
+            : { state, mutate: (operations, revision) => controller.mutate(operations, revision) },
+        [owned, controller, state],
       )
       if (view === 'summary') return h('span', null, t('summary'))
       if (form === undefined || form.state.status === 'loading') {

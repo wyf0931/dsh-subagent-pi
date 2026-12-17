@@ -37,7 +37,7 @@ does not hot-load bundles. `delegate_pi` then appears for the model.
 Requires DSH **0.3.0-rc.3** or a later 0.3.x release, and the Node.js runtime
 that release ships (**^24.22.3 || >=26.13.1**).
 
-Requirements: the Pi CLI **1.5.x** (verified against 1.5.2) on `PATH`, or
+Requirements: the Pi CLI **1.10.x** (verified against 1.10.0) on `PATH`, or
 configured through `piPath`; Pi's own authentication and models must already
 work for the account running DSH. The history table reads Pi's session files,
 so it needs the same `agentDir` / `sessionDir` the provider uses.
@@ -151,8 +151,9 @@ by your own `pi` runs in the same Pi home.
 - Pi dialogs that require an answer are cancelled; enable `approve` (default)
   so project-local files are trusted without a prompt.
 - Extension flags and versions are whatever the local Pi provides; RPC is
-  version-specific enough that this bundle documents Pi 1.5.x as its baseline
-  (verified against 1.5.2).
+  version-specific enough that this bundle documents Pi 1.10.x as its baseline
+  (verified against 1.10.0: the `--mode rpc` handshake, `message_update` text
+  deltas, `agent_settled`, and resuming the same session).
 
 ## Repository history
 

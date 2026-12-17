@@ -35,7 +35,7 @@ dsh plugin --profile <profile> add /absolute/path/to/dsh-subagent-pi
 要求 DSH **0.3.0-rc.3** 或更高的 0.3.x 版本，以及该版本自带的 Node.js 运行时
 （**^24.22.3 || >=26.13.1**）。
 
-要求：`PATH` 上有 Pi CLI **1.5.x**（已按 1.5.2 验证），或用 `piPath` 指定；运行 DSH
+要求：`PATH` 上有 Pi CLI **1.10.x**（已按 1.10.0 验证），或用 `piPath` 指定；运行 DSH
 的账号必须已经能用 Pi 的认证与模型。历史表直接读 Pi 的 session 文件，因此要使用与
 provider 相同的 `agentDir` / `sessionDir`。
 
@@ -133,7 +133,8 @@ Plugins 页的配置页会列出本插件发起的 Pi 会话：
 - 一个子进程只跑一个提示：不支持中途 steer、不向父会话流式输出进度。
 - 续跑要求相同 `cwd` 和相同 `--session-dir`，因为 Pi 按目录查找会话。
 - 需要回答的 Pi 对话框会被取消；默认 `approve: true`，避免项目信任弹窗。
-- 扩展参数与版本取决于本机 Pi；RPC 协议随版本演进，本插件以 Pi 1.5.x 为基线（已按 1.5.2 验证）。
+- 扩展参数与版本取决于本机 Pi；RPC 协议随版本演进，本插件以 Pi 1.10.x 为基线（已按 1.10.0 验证：
+  `--mode rpc` 握手、`message_update` 文本增量、`agent_settled`，以及同一会话续跑）。
 
 ## 仓库历史
 

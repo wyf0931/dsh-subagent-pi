@@ -2,6 +2,10 @@
  * Live RPC check against the real local `pi`. Skipped unless DSH_PI_E2E=1.
  * It costs two small model turns: they prove the subprocess path and that a
  * resumed Pi session still knows the earlier task.
+ *
+ * `DSH_PI_E2E_PI` overrides the executable and `DSH_PI_E2E_MODEL` the model
+ * (`provider/model`), because a machine's default Pi model can be unusable
+ * while another route works.
  */
 import { randomUUID } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
@@ -17,6 +21,7 @@ const spec: PiRunSpec = {
   approve: true,
   excludeTools: [],
   timeoutMs: 120_000,
+  ...(process.env.DSH_PI_E2E_MODEL === undefined ? {} : { model: process.env.DSH_PI_E2E_MODEL }),
   onError: error => console.warn('[live e2e]', error.message),
 }
 
